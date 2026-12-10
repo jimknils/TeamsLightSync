@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.pfx
+*.snk
+*.key
+*.pem
+*.cer
+*.log
+publish/

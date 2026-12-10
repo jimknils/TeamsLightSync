@@ -1,0 +1,10 @@
+GitHub repository: jimknils/TeamsLightSync
+
+1. Unzip this archive locally.
+2. In your GitHub repository, choose Add file > Upload files.
+3. Upload the CONTENTS of this archive, not the ZIP itself.
+   NOTE: GitHub's web uploader may not preserve hidden folders or nested folders reliably in every browser. Recommended alternative: GitHub Desktop, clone repository, copy these files into the clone, commit, push.
+4. If README.md or LICENSE already exists, choose the supplied versions or reconcile changes instead of creating duplicates.
+5. In GitHub, open Actions > Build Windows preview and inspect the build result.
+6. Do not download/run unsigned CI artifacts while Smart App Control blocks them.
+7. No GitHub credentials or tokens are needed in the source code.

@@ -1,0 +1,26 @@
+name: Build Windows preview
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore
+        run: dotnet restore src/TeamsLightSync/TeamsLightSync.csproj
+      - name: Build
+        run: dotnet build src/TeamsLightSync/TeamsLightSync.csproj -c Release --no-restore
+      - name: Publish unsigned preview
+        run: dotnet publish src/TeamsLightSync/TeamsLightSync.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TeamsLightSync-unsigned-win-x64
+          path: publish/
+          if-no-files-found: error
